@@ -138,7 +138,7 @@ cd "${casepath}"
 # You do not need this line for hybrid run
 #./xmlchange DRV_RESTART_POINTER="rpointer.cpl.${refyear}-01-01-00000"
 ./xmlchange GET_REFCASE=TRUE # this one is because we are symlinking files later into RUNDIR
-./xmlchange RUN_REFDIR=/cluster/shared/noresm/inputdata/restart/${refcase}/rest/${refyear}-01-01-00000/
+./xmlchange RUN_REFDIR=/cluster/work/users/oyvinds/archive/${refcase}/rest/${refyear}-01-01-00000/
 ./xmlchange STOP_OPTION=nyears
 ./xmlchange STOP_N=14
 ./xmlchange REST_N=0

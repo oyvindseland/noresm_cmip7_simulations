@@ -144,7 +144,7 @@ cd "${casepath}"
 ./xmlchange REST_N=0
 ./xmlchange REST_OPTION=nyears
 ./xmlchange RESUBMIT=0
-./xmlchange --subgroup case.run JOB_WALLCLOCK_TIME=32:00:00
+./xmlchange --subgroup case.run JOB_WALLCLOCK_TIME=47:00:00
 # For a long run set this to 01:20:00
 ./xmlchange --subgroup case.st_archive JOB_WALLCLOCK_TIME=08:30:00
 # For a long run set this to 06:20:00

@@ -113,7 +113,7 @@ resolution="ne16pg3_tn14_ais8gris4"
 casename="NHistNATonlyGhgGaxg.LM.nor30b34.r3i1p1f1.065.$(date +"%Y%m%d")"
 casepath="${casesdir}/${casename}"
 compset="NHistNATonlyGhgGaxg"
-refcase="NHistNATonlyGhgGaxg.LM.nor30b31a.r3i1p1f1.045.$(date +"%Y%m%d")"
+refcase="NHistNATonlyGhgGaxg.LM.nor30b31a.r3i1p1f1.045.20261204"
 refyear="2022"
 
 if [[ -d "${casepath}" ]]; then

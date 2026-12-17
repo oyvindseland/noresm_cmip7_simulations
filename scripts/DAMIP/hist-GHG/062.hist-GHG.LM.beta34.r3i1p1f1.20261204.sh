@@ -111,10 +111,10 @@ fi
 
 # Case settings
 resolution="ne16pg3_tn14_ais8gris4" 
-casename="NHistNATonlyGhgGaxg.LM.nor30b34.r1i1p1f1.032.$(date +"%Y%m%d")"
+casename="NHistGHGonlyGhgGaxg.LM.nor30b34.r3i1p1f1.062.$(date +"%Y%m%d")"
 casepath="${casesdir}/${casename}"
-compset="NHistNATonlyGhgGaxg"
-refcase="NHistNATonlyGhgGaxg.LM.nor30b31a.r1i1p1f1.032.$(date +"%Y%m%d")"
+compset="NHistGHGonlyGhgGaxg"
+refcase="NHistGHGonlyGhgGaxg.LM.nor30b31a.r3i1p1f1.044.$(date +"%Y%m%d")"
 refyear="2022"
 
 if [[ -d "${casepath}" ]]; then
@@ -125,7 +125,7 @@ fi
 cd "${srcs}/${noresm_ver}/cime/scripts"
 ./create_newcase --case "${casepath}" --compset "${compset}" --res "${resolution}" \
     --project "${project}" --machine "${machine}" --compiler intel \
-    --user-mods-dir "${noresm_dir}/cime_config/usermods_dirs/cmip7_historybaseGhg" --pecount X1 
+    --user-mods-dir "${noresm_dir}/cime_config/usermods_dirs/cmip7_historyaerocomGhg" --pecount X1 
     #--queue cmip7  # PLEASE NOTE Only for simulations running on reserved nodes! This will not work on 
     # betzy until beta32
 
@@ -138,18 +138,20 @@ cd "${casepath}"
 # You do not need this line for hybrid run
 #./xmlchange DRV_RESTART_POINTER="rpointer.cpl.${refyear}-01-01-00000"
 ./xmlchange GET_REFCASE=TRUE # this one is because we are symlinking files later into RUNDIR
-./xmlchange RUN_REFDIR=/cluster/shared/noresm/inputdata/restart/${refcase}/rest/${refyear}-01-01-00000/
+./xmlchange RUN_REFDIR=/cluster/shared/noresm/inputdata/restart/${refcase}/${refyear}-01-01/
 ./xmlchange STOP_OPTION=nyears
 ./xmlchange STOP_N=14
 ./xmlchange REST_N=0
 ./xmlchange REST_OPTION=nyears
 ./xmlchange RESUBMIT=0
-./xmlchange --subgroup case.run JOB_QUEUE=cmip7
+#./xmlchange --subgroup case.run JOB_QUEUE=cmip7
 ./xmlchange --subgroup case.run JOB_WALLCLOCK_TIME=32:00:00
 # For a long run set this to 01:20:00
 ./xmlchange --subgroup case.st_archive JOB_WALLCLOCK_TIME=08:30:00
 # For a long run set this to 06:20:00
 ./xmlchange --subgroup case.compress JOB_WALLCLOCK_TIME=08:20:00
+./xmlchange CHARGE_ACCOUNT=nn2345k
+./xmlchange PROJECT=nn2345k
 ./case.setup
 
 # Changes to user_nl_* files go here . these settings will be default in beta26

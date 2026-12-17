@@ -111,10 +111,10 @@ fi
 
 # Case settings
 resolution="ne16pg3_tn14_ais8gris4" 
-casename="NHistGHGonlyGhgGaxg.LM.nor30b34.r2i1p1f1.041.$(date +"%Y%m%d")"
+casename="NHistNATonlyGhgGaxg.LM.nor30b34.r1i1p1f1.063.$(date +"%Y%m%d")"
 casepath="${casesdir}/${casename}"
-compset="NHistGHGonlyGhgGaxg"
-refcase="NHistGHGonlyGhgGaxg.LM.nor30b31a.r2i1p1f1.041.$(date +"%Y%m%d")"
+compset="NHistNATonlyGhgGaxg"
+refcase="NHistNATonlyGhgGaxg.LM.nor30b31a.r1i1p1f1.032.$(date +"%Y%m%d")"
 refyear="2022"
 
 if [[ -d "${casepath}" ]]; then
@@ -138,13 +138,13 @@ cd "${casepath}"
 # You do not need this line for hybrid run
 #./xmlchange DRV_RESTART_POINTER="rpointer.cpl.${refyear}-01-01-00000"
 ./xmlchange GET_REFCASE=TRUE # this one is because we are symlinking files later into RUNDIR
-./xmlchange RUN_REFDIR=/cluster/shared/noresm/inputdata/restart/${refcase}/${refyear}-01-01/
+./xmlchange RUN_REFDIR=/cluster/shared/noresm/inputdata/restart/${refcase}/rest/${refyear}-01-01-00000/
 ./xmlchange STOP_OPTION=nyears
 ./xmlchange STOP_N=14
 ./xmlchange REST_N=0
 ./xmlchange REST_OPTION=nyears
 ./xmlchange RESUBMIT=0
-#./xmlchange --subgroup case.run JOB_QUEUE=cmip7
+./xmlchange --subgroup case.run JOB_QUEUE=cmip7
 ./xmlchange --subgroup case.run JOB_WALLCLOCK_TIME=32:00:00
 # For a long run set this to 01:20:00
 ./xmlchange --subgroup case.st_archive JOB_WALLCLOCK_TIME=08:30:00

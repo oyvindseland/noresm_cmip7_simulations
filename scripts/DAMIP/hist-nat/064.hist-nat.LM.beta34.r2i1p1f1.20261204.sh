@@ -7,6 +7,7 @@ ovrwrt=""  # true if you want to overwrite . Not added at the moment...
 startdir=$(pwd)
 execscr=$0 
 project='nn9560k'
+qproject='nn2345k'
 # Check for project:
 if ! groups | grep -q "${project}"; then
     echo "You are not a member of ${project}, specify another one, check with cost or dusage commands"
@@ -110,10 +111,10 @@ fi
 
 # Case settings
 resolution="ne16pg3_tn14_ais8gris4" 
-casename="NHistNATonlyGhgGaxg.LM.nor30b34.r3i1p1f1.045.$(date +"%Y%m%d")"
+casename="NHistNATonlyGhgGaxg.LM.nor30b34.r2i1p1f1.064.$(date +"%Y%m%d")"
 casepath="${casesdir}/${casename}"
 compset="NHistNATonlyGhgGaxg"
-refcase="NHistNATonlyGhgGaxg.LM.nor30b31a.r3i1p1f1.045.$(date +"%Y%m%d")"
+refcase="NHistNATonlyGhgGaxg.LM.nor30b31a.r2i1p1f1.042.$(date +"%Y%m%d")"
 refyear="2022"
 
 if [[ -d "${casepath}" ]]; then
@@ -123,8 +124,8 @@ fi
 
 cd "${srcs}/${noresm_ver}/cime/scripts"
 ./create_newcase --case "${casepath}" --compset "${compset}" --res "${resolution}" \
-    --project "${project}" --machine "${machine}" --compiler intel \
-    --user-mods-dir "${noresm_dir}/cime_config/usermods_dirs/cmip7_historyaerocomGhg" --pecount X1 
+    --project "${qproject}" --machine "${machine}" --compiler intel \
+    --user-mods-dir "${noresm_dir}/cime_config/usermods_dirs/cmip7_historybaseGhg" --pecount X1 
     #--queue cmip7  # PLEASE NOTE Only for simulations running on reserved nodes! This will not work on 
     # betzy until beta32
 
@@ -149,8 +150,6 @@ cd "${casepath}"
 ./xmlchange --subgroup case.st_archive JOB_WALLCLOCK_TIME=08:30:00
 # For a long run set this to 06:20:00
 ./xmlchange --subgroup case.compress JOB_WALLCLOCK_TIME=08:20:00
-./xmlchange CHARGE_ACCOUNT=nn2345k
-./xmlchange PROJECT=nn2345k
 ./case.setup
 
 # Changes to user_nl_* files go here . these settings will be default in beta26

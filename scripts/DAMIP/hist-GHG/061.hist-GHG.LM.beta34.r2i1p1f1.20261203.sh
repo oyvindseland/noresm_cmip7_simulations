@@ -7,7 +7,7 @@ ovrwrt=""  # true if you want to overwrite . Not added at the moment...
 startdir=$(pwd)
 execscr=$0 
 project='nn9560k'
-qproject='nn9560k'
+
 # Check for project:
 if ! groups | grep -q "${project}"; then
     echo "You are not a member of ${project}, specify another one, check with cost or dusage commands"
@@ -111,10 +111,10 @@ fi
 
 # Case settings
 resolution="ne16pg3_tn14_ais8gris4" 
-casename="NHistAEROXIDonlyGhgGaxg.LM.nor30b34.r2i1p1f1.043.$(date +"%Y%m%d")"
+casename="NHistGHGonlyGhgGaxg.LM.nor30b34.r2i1p1f1.061.$(date +"%Y%m%d")"
 casepath="${casesdir}/${casename}"
-compset="NHistAEROXIDonlyGhgGaxg"
-refcase="NHistAEROXIDonlyGhgGaxg.LM.nor30b31a.r2i1p1f1.043.$(date +"%Y%m%d")"
+compset="NHistGHGonlyGhgGaxg"
+refcase="NHistGHGonlyGhgGaxg.LM.nor30b31a.r2i1p1f1.041.$(date +"%Y%m%d")"
 refyear="2022"
 
 if [[ -d "${casepath}" ]]; then
@@ -124,7 +124,7 @@ fi
 
 cd "${srcs}/${noresm_ver}/cime/scripts"
 ./create_newcase --case "${casepath}" --compset "${compset}" --res "${resolution}" \
-    --project "${qproject}" --machine "${machine}" --compiler intel \
+    --project "${project}" --machine "${machine}" --compiler intel \
     --user-mods-dir "${noresm_dir}/cime_config/usermods_dirs/cmip7_historybaseGhg" --pecount X1 
     #--queue cmip7  # PLEASE NOTE Only for simulations running on reserved nodes! This will not work on 
     # betzy until beta32
